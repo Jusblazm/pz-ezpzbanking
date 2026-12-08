@@ -73,6 +73,60 @@ function EZPZBanking_Utils.isATMPowered(obj)
     return isNearbySquarePowered(square, 3)
 end
 
+function EZPZBanking_Utils.collectMoneyFromInventory(player)
+    local moneySingles = {}
+    local moneyBundles = {}
+    local visitedContainers = {}
+
+    local function collectMoney(container)
+        if not container or visitedContainers[container] then return end
+
+        visitedContainers[container] = true
+
+        local items = container:getItems()
+        
+        for i=0, items:size()-1 do
+            local item = items:get(i)
+            local itemType = item:getFullType()
+
+            if itemType == "Base.Money" then
+                table.insert(moneySingles, { item = item, container = container })
+            elseif itemType == "Base.MoneyBundle" then
+                table.insert(moneyBundles, { item = item, container = container })
+            end
+
+            if item:IsInventoryContainer() then
+                collectMoney(item:getInventory())
+            end
+        end
+    end
+
+    collectMoney(player:getInventory())
+
+    local worn = player:getWornItems()
+    if worn then
+        for i=0, worn:size()-1 do
+            local item = worn:get(i):getItem()
+
+            if item and item:IsInventoryContainer() then
+                collectMoney(item:getInventory())
+            end
+        end
+    end
+
+    local primary = player:getPrimaryHandItem()
+    if primary and primary:IsInventoryContainer() then
+        collectMoney(primary:getInventory())
+    end
+
+    local secondary = player:getSecondaryHandItem()
+    if secondary and secondary:IsInventoryContainer() then
+        collectMoney(secondary:getInventory())
+    end
+
+    return moneySingles, moneyBundles
+end
+
 function EZPZBanking_Utils.getAllCreditCards(player)
     local function collectAllItems(container, results)
         if not container then return end
