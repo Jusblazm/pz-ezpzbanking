@@ -127,6 +127,105 @@ function EZPZBanking_BankServer.withdraw(id, amount)
     return true
 end
 
+function EZPZBanking_BankServer.depositFromInventory(player, accountID, amount)
+    if not player or not accountID then return false end
+    if type(amount) ~= "number" or amount <= 0 or amount == math.huge or amount % 1 ~= 0 then return false end
+
+    local account = EZPZBanking_BankServer.getAccountByID(accountID)
+    if not account then return false end
+
+    local inv = player:getInventory()
+    if not inv then return false end
+
+    local moneySingles, moneyBundles = EZPZBanking_Utils.collectMoneyFromInventory(player)
+
+    local totalAvailable = #moneySingles + (#moneyBundles * 100)
+    if totalAvailable < 1 then return false end
+
+    local depositAmount = math.min(amount, totalAvailable)
+    local remaining = depositAmount
+
+    for _, entry in ipairs(moneyBundles) do
+        if remaining <= 0 then break end
+
+        local bundle = entry.item
+        local container = entry.container
+
+        if remaining >= 100 then
+            container:Remove(bundle)
+            sendRemoveItemFromContainer(container, bundle)
+
+            remaining = remaining - 100
+        else
+            container:Remove(bundle)
+            sendRemoveItemFromContainer(container, bundle)
+
+            local leftover = 100 - remaining
+
+            for i=1, leftover do
+                local single = instanceItem("Base.Money")
+                inv:AddItem(single)
+                sendAddItemToContainer(inv, single)
+            end
+
+            remaining = 0
+        end
+    end
+
+    for _, entry in ipairs(moneySingles) do
+        if remaining <= 0 then break end
+
+        local single = entry.item
+        local container = entry.container
+
+        container:Remove(single)
+        sendRemoveItemFromContainer(container, single)
+
+        remaining = remaining - 1
+    end
+
+    local deposited = depositAmount - remaining
+
+    if deposited <= 0 then return false end
+
+    return EZPZBanking_BankServer.deposit(accountID, deposited)
+end
+
+function EZPZBanking_BankServer.withdrawToInventory(player, accountID, amount)
+    if not player or not accountID then return false end
+    if type(amount) ~= "number" or amount <= 0 or amount == math.huge or amount % 1 ~= 0 then return false end
+
+    local account = EZPZBanking_BankServer.getAccountByID(accountID)
+    if not account then return false end
+
+    if account.balance < amount then return false end
+
+    local inv = player:getInventory()
+    if not inv then return false end
+
+    if not EZPZBanking_BankServer.withdraw(accountID, amount) then return false end
+
+    local remaining = amount
+
+    while remaining >= 100 do
+        local bundle = instanceItem("Base.MoneyBundle")
+        inv:AddItem(bundle)
+        sendAddItemToContainer(inv, bundle)
+
+        remaining = remaining - 100
+    end
+
+    while remaining > 0 do
+        local single = instanceItem("Base.Money")
+        inv:AddItem(single)
+        sendAddItemToContainer(inv, single)
+
+        remaining = remaining - 1
+    end
+
+    return true
+end
+
 function EZPZBanking_BankServer.getBalanceByID(id)
     local account = EZPZBanking_BankServer.getAccountByID(id)
     return account and account.balance or 0

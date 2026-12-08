@@ -17,7 +17,10 @@ This is built as a **framework**. You can easily add new ATMs that will gain aut
 ### API for Modders
 These are the **official functions** your mod can call to interact with EZPZ Banking.
 You do **not** need to repack or include this mod to use them. \
-Bank account transactions are multiplayer compatible and handled through the server. EZPZ Banking handles the necessary inventory and bank account adjustments.
+Bank account transactions are multiplayer compatible and handled by the server. EZPZ Banking handles the necessary inventory and bank account adjustments. \
+If your mod depends on EZPZ Banking to function, you should declare it as a dependency. If you are only providing optional compatibility, you can use defensive checks instead.
+
+The API supports both physical cash transactions and direct bank account transactions. Physical cash transactions can be requested from the client or performed directly on the server. Direct bank account transactions through `deposit()` and `withdraw()` must be performed server-side or in singleplayer.
 
 ### Available Functions
 ``` lua
@@ -26,19 +29,31 @@ EZPZBanking_API.registerATM(spriteName, facingDirection)
 -- spriteName: The name of the ATM sprite.
 -- facingDirection: 0 = North, 1 = East, 2 = South, 3 = West.
 
-EZPZBanking_API.deposit(player, amount, requireCard)
+EZPZBanking_API.deposit(player, amount, requireCard, useInventory) -> boolean
 -- Deposits money into the player's bank account.
--- Removes physical money from the player's inventories.
 -- amount must be a positive number.
 -- requireCard is optional and defaults to false.
+-- useInventory is optional and defaults to true.
 -- If requireCard is true, the player must have their bank card in their inventory.
+-- If useInventory is true, physical money is removed from the player's inventory.
+-- If useInventory is false, money is deposited directly without modifying inventory.
+-- Physical cash transactions require whole numbers.
+-- Physical cash deposits may deposit less than the requested amount if insufficient cash is available.
+-- Returns true if the transaction succeeded.
+-- Returns false if the transaction failed.
 
-EZPZBanking_API.withdraw(player, amount, requireCard)
+EZPZBanking_API.withdraw(player, amount, requireCard, useInventory) -> boolean
 -- Withdraws money from the player's bank account.
--- Adds physical money to the player's main inventory.
 -- amount must be a positive number.
 -- requireCard is optional and defaults to false.
+-- useInventory is optional and defaults to true.
 -- If requireCard is true, the player must have their bank card in their inventory.
+-- If useInventory is true, physical money is added to the player's inventory.
+-- If useInventory is false, money is withdrawn directly without modifying inventory.
+-- Physical cash transactions require whole numbers.
+-- Withdrawals require sufficient funds for the full requested amount.
+-- Returns true if the transaction succeeded.
+-- Returns false if the transaction failed.
 
 EZPZBanking_API.giveMoney(player, amount)
 -- Adds money directly to the player's bank account.
@@ -63,7 +78,41 @@ EZPZBanking_API.getBalance(player) -> number | nil
 -- Does not require the player to have a bank card.
 ```
 
-If your mod depends on EZPZ Banking to function, you should declare it as a dependency. If you are only providing optional compatibility, you can use defensive checks instead.
+### Usage Examples
+
+#### Physical Cash Transactions
+These create or remove physical money.
+```lua
+-- Deposit $100 from the player's inventory.
+EZPZBanking_API.deposit(player, 100)
+
+-- Deposit $100 from inventory, requiring a bank card.
+EZPZBanking_API.deposit(player, 100, true)
+
+-- Withdraw $100 into the player's inventory.
+EZPZBanking_API.withdraw(player, 100)
+
+-- Withdraw $100 into inventory, requiring a bank card.
+EZPZBanking_API.withdraw(player, 100, true)
+```
+
+#### Direct Bank Account Transactions
+These do not create or remove physical money.
+```lua
+-- Deposit $100 directly into a bank account.
+EZPZBanking_API.deposit(player, 100, false, false)
+
+-- Deposit $100 directly, requiring a bank card.
+EZPZBanking_API.deposit(player, 100, true, false)
+
+-- Withdraw $100 directly from a bank account.
+EZPZBanking_API.withdraw(player, 100, false, false)
+
+-- Withdraw $100 directly, requiring a bank card.
+EZPZBanking_API.withdraw(player, 100, true, false)
+```
+
+The calling mod is responsible for validating and managing its own transactions, including item ownership, pricing, item transfers, and rewards. EZPZ Banking only handles the requested banking transaction.
 
 ### Optional Support
 You don't need to declare EZPZ Banking as a dependency.
