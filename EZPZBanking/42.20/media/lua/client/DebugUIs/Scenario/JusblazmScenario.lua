@@ -7,9 +7,10 @@ debugScenarios.JusblazmScenario = {
     --	forceLaunch = true, -- use this to force the launch of THIS scenario right after main menu was loaded, save more clicks! Don't do multiple scenarii with this options
     -- startLoc = {x=8074, y=11734, z=0 }, -- rosewood police station (PC)
     -- startLoc = {x=8085, y=11609, z=0}, -- rosewood knox bank for ATMs
-    startLoc = {x=7358, y=11796, z=0}, -- rosewood prison for secure doors
+    -- startLoc = {x=7358, y=11796, z=0}, -- rosewood prison for secure doors
     -- startLoc = {x=9997, y=13121, z=0}, -- houses for alarms
     -- startLoc = {x=8093, y=11513, z=0}, -- rosewood bookstore
+    startLoc = {x=6262, y=5491, z=0}, -- house with bathtub
     setSandbox = function()
         SandboxVars.Speed = 3;
         SandboxVars.Zombies = 6; -- 6 = no zombies, 1 = insane (then 2 = low, 3 normal, 4 high..)
