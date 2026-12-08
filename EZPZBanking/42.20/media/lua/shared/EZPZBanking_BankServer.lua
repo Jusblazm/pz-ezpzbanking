@@ -1,5 +1,6 @@
 -- EZPZBanking_BankServer
 EZPZBanking_BankServer = {}
+local EZPZBanking_Utils = require("EZPZBanking_Utils")
 
 function EZPZBanking_BankServer.getAccountID(player)
     local steamID = player:getSteamID()
