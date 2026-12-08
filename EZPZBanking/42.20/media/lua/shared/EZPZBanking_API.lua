@@ -1,5 +1,6 @@
 -- EZPZBanking_API
 EZPZBanking_API = {}
+local EZPZBanking_Utils = require("EZPZBanking_Utils")
 
 --- registers a new ATM sprite
 -- @param spriteName (string) The sprite name, e.g., "my_custom_atm_sprite"
@@ -175,44 +176,12 @@ end
 -- @param player (IsoPlayer) the player object
 -- @param amount (number) amount of money to deposit (must be positive)
 function EZPZBanking_API.giveMoney(player, amount)
-    if not player then
-        print("[EZPZBanking] Error: Invalid player passed to giveMoney")
-        return
-    end
-    if type(amount) ~= "number" or amount <= 0 then
-        print("[EZPZBanking] Error: Invalid amount passed to giveMoney")
-        return
-    end
-
-    local account = EZPZBanking_BankServer.getAccountByPlayer(player)
-    if not account then return end
-
-    sendClientCommand("EZPZBanking", "AdminAccountControl", {
-        accountID = account.accountID,
-        amount = amount,
-        action = "deposit"
-    })
+    return EZPZBanking_API.deposit(player, amount, false, false)
 end
 
 --- takes money directly from a player's bank account
 -- @param player (IsoPlayer) the player object
 -- @param amount (number) amount of money to withdraw (must be positive)
 function EZPZBanking_API.takeMoney(player, amount)
-    if not player then
-        print("[EZPZBanking] Error: Invalid player passed to takeMoney")
-        return
-    end
-    if type(amount) ~= "number" or amount <= 0 then
-        print("[EZPZBanking] Error: Invalid amount passed to takeMoney")
-        return
-    end
-
-    local account = EZPZBanking_BankServer.getAccountByPlayer(player)
-    if not account then return end
-
-    sendClientCommand("EZPZBanking", "AdminAccountControl", {
-        accountID = account.accountID,
-        amount = amount,
-        action = "withdraw"
-    })
+    return EZPZBanking_API.withdraw(player, amount, false, false)
 end

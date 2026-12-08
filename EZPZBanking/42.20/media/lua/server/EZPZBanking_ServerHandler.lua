@@ -113,25 +113,25 @@ Events.OnClientCommand.Add(function(module, command, player, args)
     end
 end)
 
-Events.OnClientCommand.Add(function(module, command, player, args)
-    if module == "EZPZBanking" and command == "AdminAccountControl" then
-        if not args then return end
+-- Events.OnClientCommand.Add(function(module, command, player, args)
+--     if module == "EZPZBanking" and command == "AdminAccountControl" then
+--         if not args then return end
 
-        local accountID = args.accountID
-        local amount = args.amount
-        local action = args.action
+--         local accountID = args.accountID
+--         local amount = args.amount
+--         local action = args.action
         
-        if not accountID then return end
-        if type(amount) ~= "number" or amount <= 0 then return end
-        if amount ~= amount or amount == math.huge then return end
+--         if not accountID then return end
+--         if type(amount) ~= "number" or amount <= 0 then return end
+--         if amount ~= amount or amount == math.huge then return end
 
-        if action == "deposit" then
-            EZPZBanking_BankServer.deposit(accountID, amount)
-        elseif action == "withdraw" then
-            EZPZBanking_BankServer.withdraw(accountID, amount)
-        end
-    end
-end)
+--         if action == "deposit" then
+--             EZPZBanking_BankServer.deposit(accountID, amount)
+--         elseif action == "withdraw" then
+--             EZPZBanking_BankServer.withdraw(accountID, amount)
+--         end
+--     end
+-- end)
 
 Events.OnClientCommand.Add(function(module, command, player, args)
     if module == "EZPZBanking" and command == "GetOrCreateAccount" then
