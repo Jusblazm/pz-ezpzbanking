@@ -114,14 +114,22 @@ Events.OnClientCommand.Add(function(module, command, player, args)
 end)
 
 Events.OnClientCommand.Add(function(module, command, player, args)
-    if module == "EZPZBanking" and command == "GiveAccountPayment" then
+    if module == "EZPZBanking" and command == "AdminAccountControl" then
         if not args then return end
 
         local accountID = args.accountID
         local amount = args.amount
-        if not accountID or type(amount) ~= "number" or amount <= 0 then return end
+        local action = args.action
+        
+        if not accountID then return end
+        if type(amount) ~= "number" or amount <= 0 then return end
+        if amount ~= amount or amount == math.huge then return end
 
-        EZPZBanking_BankServer.deposit(accountID, amount)
+        if action == "deposit" then
+            EZPZBanking_BankServer.deposit(accountID, amount)
+        elseif action == "withdraw" then
+            EZPZBanking_BankServer.withdraw(accountID, amount)
+        end
     end
 end)
 

@@ -16,30 +16,69 @@ This is built as a **framework**. You can easily add new ATMs that will gain aut
 
 ### API for Modders
 These are the **official functions** your mod can call to interact with EZPZ Banking.
-You do **not** need to repack or include this mod to use them, but your mod must require EZPZ Banking.\
-Bank account functions are multiplayer ready, secure, and handle all money handling.
+You do **not** need to repack or include this mod to use them. \
+Bank account transactions are multiplayer compatible and handled through the server. EZPZ Banking handles the necessary inventory and bank account adjustments.
 
 ### Available Functions
 ``` lua
-EZPZBanking_API.registerATM(spriteName, facingDir)
--- Registers an ATM in the world.
--- facingDir: 0 = North, 1 = East, 2 = South, 3 = West.
+EZPZBanking_API.registerATM(spriteName, facingDirection)
+-- Registers a custom ATM sprite for use with EZPZ Banking.
+-- spriteName: The name of the ATM sprite.
+-- facingDirection: 0 = North, 1 = East, 2 = South, 3 = West.
 
-EZPZBanking_API.deposit(player, amount)
+EZPZBanking_API.deposit(player, amount, requireCard)
 -- Deposits money into the player's bank account.
--- Removes money from all inventories.
--- Doesn't require the player to have their credit card to work.
+-- Removes physical money from the player's inventories.
+-- amount must be a positive number.
+-- requireCard is optional and defaults to false.
+-- If requireCard is true, the player must have their bank card in their inventory.
 
-EZPZBanking_API.withdraw(player, amount)
+EZPZBanking_API.withdraw(player, amount, requireCard)
 -- Withdraws money from the player's bank account.
--- Adds money to main inventory.
--- Doesn't require the player to have their credit card to work.
+-- Adds physical money to the player's main inventory.
+-- amount must be a positive number.
+-- requireCard is optional and defaults to false.
+-- If requireCard is true, the player must have their bank card in their inventory.
 
 EZPZBanking_API.giveMoney(player, amount)
--- Deposits money into the player's bank account.
--- Doesn't require actual money.
--- Doesn't require the player to have their credit card to work.
+-- Adds money directly to the player's bank account.
+-- Does not remove physical money from any inventory.
+-- Does not require the player to have a bank card.
+-- amount must be a positive number.
+
+EZPZBanking_API.takeMoney(player, amount)
+-- Removes money directly from the player's bank account.
+-- Does not add physical money to any inventory.
+-- Does not require the player to have a bank card.
+-- amount must be a positive number.
+
+EZPZBanking_API.getPIN(player) -> string | nil
+-- Returns the PIN associated with the player's own bank account.
+-- Returns nil if no account exists (should not occur during normal gameplay).
+-- Does not require the player to have a bank card.
+
+EZPZBanking_API.getBalance(player) -> number | nil
+-- Returns the current balance of the player's own bank account.
+-- Returns nil if no account exists (should not occur during normal gameplay).
+-- Does not require the player to have a bank card.
 ```
+
+If your mod depends on EZPZ Banking to function, you should declare it as a dependency. If you are only providing optional compatibility, you can use defensive checks instead.
+
+### Optional Support
+You don't need to declare EZPZ Banking as a dependency.
+Wrap your API calls to check if EZPZ Banking is present, to keep compatibility for players without the mod:
+```lua
+-- Safely deposit $100 if EZPZ Banking is installed.
+if EZPZBanking_API then
+    EZPZBanking_API.deposit(player, 100)
+end
+```
+
+### Announce you support EZPZ Banking!
+> This mod includes optional support for EZPZ Banking. If EZPZ Banking is installed, supported transactions will be handled directly through the player's bank account. EZPZ Banking is not required to use this mod.
+
+For Steam Workshop descriptions, you can replace "EZPZ Banking" with `[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3624100352]EZPZ Banking[/url]` to provide a quick link.
 
 ## 🌐 Translation Progress
 <!-- AUTO-GENERATED-TABLE:START -->
