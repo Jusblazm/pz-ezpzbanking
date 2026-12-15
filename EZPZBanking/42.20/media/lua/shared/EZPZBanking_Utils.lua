@@ -296,16 +296,7 @@ function EZPZBanking_Utils.isNoHackingMinigameEnabled()
 end
 
 function EZPZBanking_Utils.canUseATMSettings()
-    local gameVersion = getCore():getVersionNumber()
-    local MailOrderCatalogs = nil
-
-    if gameVersion and tonumber(gameVersion) >= 42 then
-        MailOrderCatalogs = "JusMailOrderCatalogs"
-    else
-        MailOrderCatalogs = "JusMailOrderCatalogs"
-    end
-
-    return not getActivatedMods():contains(MailOrderCatalogs)
+    return not getActivatedMods():contains("JusMailOrderCatalogs")
 end
 
 function EZPZBanking_Utils.hasEZPZBankingProfession(player)
