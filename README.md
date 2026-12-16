@@ -167,7 +167,8 @@ Translations are provided by AI for your benefit. There are bound to be some err
 
 ## Translation Credits
 A hearty thank you to everyone who contributed to translations for EZPZ Banking.\
-🇫🇷 French: [Mastodonte](https://steamcommunity.com/id/MastodonteX/)
+🇫🇷 French: [Mastodonte](https://steamcommunity.com/id/MastodonteX/)\
+🇰🇷 Korean: [NEOGURI](https://steamcommunity.com/id/dyg8653)
 
 ## Support
 Come find me on discord! Be sure to grab the Project Zomboid Modding Role once you arrive.\

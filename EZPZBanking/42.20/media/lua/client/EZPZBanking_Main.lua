@@ -9,39 +9,39 @@ require "ISUI/AdminPanel/EZPZBanking_ISEZPZBankingAdminUI"
 local function onGlobalKeyPressed(key)
     if key == Keyboard.KEY_ESCAPE then
         -- close ATMUI
-        if EZPZBanking_ATMUI.instance and EZPZBanking_ATMUI.instance:isVisible() then
+        if EZPZBanking_ATMUI.instance then
             EZPZBanking_ATMUI.instance:setVisible(false)
             EZPZBanking_ATMUI.instance:removeFromUIManager()
             EZPZBanking_ATMUI.instance = nil
         end
 
         -- close CardSelectorUI
-        if EZPZBanking_CardSelectorUI.instance and EZPZBanking_CardSelectorUI.instance:isVisible() then
+        if EZPZBanking_CardSelectorUI.instance then
             EZPZBanking_CardSelectorUI.instance:setVisible(false)
             EZPZBanking_CardSelectorUI.instance:removeFromUIManager()
             EZPZBanking_CardSelectorUI.instance = nil
         end
 
         -- close SettingsUI
-        if EZPZBanking_SettingsUI.instance and EZPZBanking_SettingsUI.instance:isVisible() then
+        if EZPZBanking_SettingsUI.instance then
             EZPZBanking_SettingsUI.instance:setVisible(false)
             EZPZBanking_SettingsUI.instance:removeFromUIManager()
             EZPZBanking_SettingsUI.instance = nil
         end
 
         -- close UninstallUI
-        if EZPZBanking_UninstallUI.instance and EZPZBanking_UninstallUI.instance:isVisible() then
+        if EZPZBanking_UninstallUI.instance then
             EZPZBanking_UninstallUI.instance:setVisible(false)
             EZPZBanking_UninstallUI.instance:removeFromUIManager()
             EZPZBanking_UninstallUI.instance = nil
         end
 
         -- close ISEZPZBankingAdminUI
-        -- if EZPZBanking_ISEZPZBankingAdminUI.instance and EZPZBanking_ISEZPZBankingAdminUI.instance:isVisible() then
-        --     EZPZBanking_ISEZPZBankingAdminUI.instance:setVisible(false)
-        --     EZPZBanking_ISEZPZBankingAdminUI.instance:removeFromUIManager()
-        --     EZPZBanking_ISEZPZBankingAdminUI.instance = nil
-        -- end
+        if EZPZBanking_ISEZPZBankingAdminUI.instance then
+            EZPZBanking_ISEZPZBankingAdminUI.instance:setVisible(false)
+            EZPZBanking_ISEZPZBankingAdminUI.instance:removeFromUIManager()
+            EZPZBanking_ISEZPZBankingAdminUI.instance = nil
+        end
     end
 end
 

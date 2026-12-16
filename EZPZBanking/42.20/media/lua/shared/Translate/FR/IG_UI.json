@@ -1,4 +1,16 @@
 {
     "IGUI_EZPZBanking_PlayerText_CantReachATM": "Je ne peux pas atteindre le distributeur de billets",
-    "IGUI_EZPZBanking_PlayerText_UseComputerForBanking": "Je devrais utiliser un ordinateur pour modifier mes paramètres de banque"
+    "IGUI_EZPZBanking_PlayerText_UseComputerForBanking": "Je devrais utiliser un ordinateur pour modifier mes paramètres de banque",
+
+    "IGUI_BTF_Job_title_bankmanager": "Directeur de banque",
+    "IGUI_BTF_Back_job_bankmanager": "Vous savez qui épargne pour s'acheter une maison, et qui espère que leurs chèques arrivent le vendredi.",
+    "IGUI_BTF_Job_task_EZPZBanking_review_accounts": "Consulter les relevés de compte",
+    "IGUI_BTF_Job_task_EZPZBanking_reconcile_ledger": "Réconcilier le registre quotidien",
+    "IGUI_BTF_Job_task_EZPZBanking_file_records": "Enregistrer les branches de fichiers",
+
+    "IGUI_BTF_Job_title_pickpocket": "Pickpocket",
+    "IGUI_BTF_Back_job_pickpocket": "Vous gardez un œil ouvert pendant que la bande travaille sur la foule, et triez les portefeuilles après la fermeture.",
+    "IGUI_BTF_Job_task_EZPZBanking_watch_entrances": "Gardez un œil ouvert pour la bande",
+    "IGUI_BTF_Job_task_EZPZBanking_sort_lifted_wallets": "Trier les portefeuilles volés de la bande",
+    "IGUI_BTF_Job_task_EZPZBanking_pack_card_drops": "Emballer les cartes pour ton contact"
 }
