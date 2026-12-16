@@ -1,4 +1,16 @@
 {
     "IGUI_EZPZBanking_PlayerText_CantReachATM": "I can't reach the ATM",
-    "IGUI_EZPZBanking_PlayerText_UseComputerForBanking": "I should use a computer to modify my bank settings"
+    "IGUI_EZPZBanking_PlayerText_UseComputerForBanking": "I should use a computer to modify my bank settings",
+
+    "IGUI_BTF_Job_title_bankmanager": "Bank Manager",
+    "IGUI_BTF_Back_job_bankmanager": "You know who in town is saving for a house and who is hoping their check clears on Friday.",
+    "IGUI_BTF_Job_task_EZPZBanking_review_accounts": "Review account statements",
+    "IGUI_BTF_Job_task_EZPZBanking_reconcile_ledger": "Reconcile the daily ledger",
+    "IGUI_BTF_Job_task_EZPZBanking_file_records": "File branch records",
+
+    "IGUI_BTF_Job_title_pickpocket": "Pickpocket",
+    "IGUI_BTF_Back_job_pickpocket": "You keep watch while the crew works the crowd, and sort the wallets after closing.",
+    "IGUI_BTF_Job_task_EZPZBanking_watch_entrances": "Keep watch for the crew",
+    "IGUI_BTF_Job_task_EZPZBanking_sort_lifted_wallets": "Sort the crew's lifted wallets",
+    "IGUI_BTF_Job_task_EZPZBanking_pack_card_drops": "Pack the cards for your contact"
 }

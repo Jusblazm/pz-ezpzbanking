@@ -323,12 +323,7 @@ function EZPZBanking_ATMUI.openATMUI(player, card)
 
     card = card or EZPZBanking_Utils.getCard(player)
     if not card then
-        print("[EZPZBanking] General: No Credit Card found.")
-
-        if panel.pinEntry then panel.pinEntry:setVisible(false) end
-        if panel.submitButton then panel.submitButton:setVisible(false) end
-        local noCardLabel = ISLabel:new(10, 70, 20, getText("UI_EZPZBanking_ATMUI_NoCardFound"), 1, 1, 1, 1, UIFont.Medium, true)
-        panel:addChild(noCardLabel)
+        print("[EZPZBanking] General: No Credit Card found")
         return
     end
 
